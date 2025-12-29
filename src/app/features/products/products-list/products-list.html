@@ -1,0 +1,79 @@
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="header">
+    <h2>Products Dashboard</h2>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Add Product -->
+    <div class="card">
+      <h3>Add Product</h3>
+
+      <form class="add-form" (ngSubmit)="addProduct()">
+        <input type="text" placeholder="Product Name" [(ngModel)]="name" name="name" required />
+
+        <input type="number" placeholder="Price" [(ngModel)]="price" name="price" required />
+
+        <input type="number" placeholder="Stock" [(ngModel)]="stock" name="stock" required />
+
+        <button type="submit">Add</button>
+      </form>
+    </div>
+
+    <!-- Products Table -->
+    <div class="card">
+      <h3>Products List</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let product of products$ | async; trackBy: trackById">
+            @if (editingId !== product.id) {
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.stock }}</td>
+            <td>
+              <span [class.in]="product.stock > 0" [class.out]="product.stock === 0">
+                {{ product.stock === 0 ? 'Out of Stock' : 'In Stock' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-start-edit" (click)="startEdit(product)">Edit</button>
+              <button class="delete-btn" (click)="deleteProduct(product.id)">Delete</button>
+            </td>
+            }
+            @else{
+            <td><input [(ngModel)]="editName" /></td>
+            <td><input type="number" [(ngModel)]="editPrice" /></td>
+            <td><input type="number" [(ngModel)]="editStock" /></td>
+            <td>
+              <span [class.in]="editStock != null && editStock > 0" [class.out]="editStock === 0">
+                {{ editStock === 0 ? 'Out of Stock' : 'In Stock' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-primary" (click)="saveEdit()">Save</button>
+              <button class="btn" (click)="cancelEdit()">Cancel</button>
+            </td>
+            }
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,111 @@
+/* Page wrapper */
+.login-wrapper {
+  height: 100vh;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card */
+.login-card {
+  width: 360px;
+  background: #fff;
+  padding: 32px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Title */
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 6px;
+  color: #1976d2;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.15);
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #125aa3;
+}
+
+
+
+/* Small screens: tighten spacing and ensure full-width controls */
+@media (max-width: 420px) {
+  .login-card {
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 12px;
+  }
+
+  .subtitle { font-size: 13px; margin-bottom: 18px }
+  input { padding: 10px }
+  .login-card h2 { font-size: 20px }
+}
+
+/* Medium screens: add gentle layout tweaks */
+@media (min-width: 768px) {
+  .login-wrapper { padding: 24px }
+  .login-card { max-width: 520px; padding: 32px }
+  .login-card h2 { font-size: 22px }
+}
+
+
+@media (max-width: 576px) {
+  .login-card {
+    width: 90%;
+    padding: 24px;
+  }
+
+  .login-card h2 {
+    font-size: 20px;
+  }
+}
+
